@@ -35,9 +35,16 @@
     -webkit-font-smoothing:antialiased;
   }
 
+  /* "Reduce motion" (e.g. Windows Animation effects off): stop animations instead of looping them every
+     0.01ms, which made the birds teleport across the hero and the lights flash at random. The slow scene
+     itself (birds gliding, stars twinkling) keeps running. */
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
-    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+    *:not(.bird):not(.wing):not(.star), *::before, *::after{
+      animation-duration:0.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:0.01ms !important;
+    }
   }
 
   a{ color:inherit; }
