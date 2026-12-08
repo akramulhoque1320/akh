@@ -193,6 +193,7 @@
     box-shadow:0 0 6px 2px rgba(234,255,158,0.95), 0 0 16px 5px rgba(190,255,110,0.45);
     animation: firefly-drift var(--dur) ease-in-out infinite,
                firefly-blink var(--blink) ease-in-out infinite;
+    will-change: transform, opacity;
   }
   @keyframes firefly-drift{
     0%   { transform:translate(0,0); }
@@ -220,6 +221,7 @@
     transform-origin:50% -58px;
     animation:lamp-live 5.5s ease-in-out infinite,
               lamp-flicker 4.3s linear infinite;
+    will-change: transform, opacity;
     pointer-events:none;
   }
   .lamp-glow::before{
@@ -275,17 +277,24 @@
     will-change: transform, opacity;
   }
   .bird.dir-rtl{ animation-name: bird-flight-rtl; }
-  .bird svg{ width:100%; height:100%; display:block; overflow:visible; }
-  .bird.dir-rtl svg{ transform:scaleX(-1); }
+  /* Each wing is its own HTML box that rotates at the body: the GPU moves it, nothing is re-drawn.
+     (Animating the SVG paths themselves made the browser repaint every bird on every frame.) */
   .bird .wing{
-    transform-origin:18px 12px;
-    animation: bird-flap 0.42s ease-in-out infinite;
+    position:absolute; top:0; width:50%; height:100%;
+    will-change: transform;
+    animation: bird-flap-l 0.42s ease-in-out infinite;
   }
-  .bird .wing.right{ animation-delay:0.21s; }
+  .bird .wing svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .bird .wing.left{ left:0; transform-origin:100% 50%; }
+  .bird .wing.right{ right:0; transform-origin:0 50%; animation-name: bird-flap-r; }
 
-  @keyframes bird-flap{
-    0%, 100%{ transform:scaleY(1) rotate(0deg); }
-    50%{ transform:scaleY(0.45) rotate(6deg); }
+  @keyframes bird-flap-l{
+    0%, 100%{ transform:rotate(0deg); }
+    50%{ transform:rotate(-24deg) scaleY(0.7); }
+  }
+  @keyframes bird-flap-r{
+    0%, 100%{ transform:rotate(0deg); }
+    50%{ transform:rotate(24deg) scaleY(0.7); }
   }
 
   @keyframes bird-flight-ltr{
@@ -1609,10 +1618,10 @@
   })();
 
   function birdSvg(){
-    return '<svg viewBox="0 0 34 22" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round">' +
-           '<path class="wing left" d="M17 11 C13 5, 6 5, 2 9"/>' +
-           '<path class="wing right" d="M17 11 C21 5, 28 5, 32 9"/>' +
-           '</svg>';
+    const svg = (d) => '<svg viewBox="0 0 17 22" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round">' +
+                       '<path d="' + d + '"/></svg>';
+    return '<span class="wing left">'  + svg("M17 11 C13 5, 6 5, 2 9") + '</span>' +
+           '<span class="wing right">' + svg("M0 11 C4 5, 11 5, 15 9") + '</span>';
   }
 
   // rebuild the flock only when the slot actually changes, so it doesn't
