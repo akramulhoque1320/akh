@@ -40,7 +40,7 @@
      itself (birds gliding, stars twinkling) keeps running. */
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
-    *:not(.bird):not(.wing):not(.star), *::before, *::after{
+    *:not(.bird):not(.wing):not(.star):not(.firefly), *::before, *::after{
       animation-duration:0.01ms !important;
       animation-iteration-count:1 !important;
       transition-duration:0.01ms !important;
@@ -173,14 +173,14 @@
     position:absolute;
     background:#fff;
     border-radius:50%;
-    box-shadow:0 0 6px 1px rgba(255,255,255,0.8), 0 0 14px 3px rgba(190,205,255,0.35);
+    box-shadow:0 0 8px 2px rgba(255,255,255,0.9), 0 0 18px 5px rgba(190,205,255,0.5);
     animation: star-twinkle 3s ease-in-out infinite;
     will-change: opacity;
   }
 
   /* opacity only: scaling 2-4px dots made them visibly jump from pixel to pixel */
   @keyframes star-twinkle{
-    0%, 100%{ opacity:0.55; }
+    0%, 100%{ opacity:0.15; }
     50%{ opacity:1; }
   }
 
@@ -1596,7 +1596,7 @@
       s.style.width = size + "px";
       s.style.height = size + "px";
       s.style.left = (Math.random()*96 + 1) + "%";
-      s.style.top = (Math.random()*55 + 3) + "%";
+      s.style.top = (Math.random()*31 + 2) + "%"; // sky only: the skyline starts at about 38%
       s.style.animationDelay = (Math.random()*3) + "s";
       s.style.animationDuration = (2.2 + Math.random()*2.4) + "s";
       starsEl.appendChild(s);
