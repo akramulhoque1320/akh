@@ -166,13 +166,15 @@
     position:absolute;
     background:#fff;
     border-radius:50%;
-    box-shadow:0 0 10px 2px rgba(255,255,255,0.95), 0 0 22px 6px rgba(190,205,255,0.55);
+    box-shadow:0 0 6px 1px rgba(255,255,255,0.8), 0 0 14px 3px rgba(190,205,255,0.35);
     animation: star-twinkle 3s ease-in-out infinite;
+    will-change: opacity;
   }
 
+  /* opacity only: scaling 2-4px dots made them visibly jump from pixel to pixel */
   @keyframes star-twinkle{
-    0%, 100%{ opacity:0.35; transform:scale(0.75); }
-    50%{ opacity:1; transform:scale(1); }
+    0%, 100%{ opacity:0.55; }
+    50%{ opacity:1; }
   }
 
   /* ---------- fireflies (night only) ---------- */
@@ -257,8 +259,11 @@
     position:absolute; inset:0;
     pointer-events:none;
   }
+  /* Flight is transform-only (GPU), not left/top, which re-laid out the page every frame and stuttered.
+     The wrapper keeps its own random top; the keyframes only move it across and bob it up and down. */
   .bird{
     position:absolute;
+    left:0;
     top:22%;
     width:36px;
     height:24px;
@@ -267,9 +272,11 @@
     animation-delay: 2.5s;
     pointer-events:none;
     opacity:0;
+    will-change: transform, opacity;
   }
   .bird.dir-rtl{ animation-name: bird-flight-rtl; }
-  .bird svg{ width:100%; height:100%; display:block; }
+  .bird svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .bird.dir-rtl svg{ transform:scaleX(-1); }
   .bird .wing{
     transform-origin:18px 12px;
     animation: bird-flap 0.42s ease-in-out infinite;
@@ -282,19 +289,23 @@
   }
 
   @keyframes bird-flight-ltr{
-    0%   { left:-6%;  top:26%; opacity:0; transform:scale(0.9) rotate(-4deg); }
+    0%   { opacity:0;   transform:translate3d(-8vw, 4vh, 0)  scale(0.9)  rotate(-4deg); }
     4%   { opacity:0.9; }
-    50%  { left:52%;  top:14%; transform:scale(1.05) rotate(2deg); }
+    25%  {              transform:translate3d(24vw, -1vh, 0) scale(0.98) rotate(-1deg); }
+    50%  {              transform:translate3d(52vw, -6vh, 0) scale(1.05) rotate(2deg); }
+    75%  {              transform:translate3d(80vw, -3vh, 0) scale(1)    rotate(0deg); }
     92%  { opacity:0.9; }
-    100% { left:108%; top:20%; opacity:0; transform:scale(0.95) rotate(-2deg); }
+    100% { opacity:0;   transform:translate3d(108vw, -1vh, 0) scale(0.95) rotate(-2deg); }
   }
 
   @keyframes bird-flight-rtl{
-    0%   { left:106%; top:24%; opacity:0; transform:scale(0.9) rotate(4deg) scaleX(-1); }
+    0%   { opacity:0;   transform:translate3d(106vw, 3vh, 0) scale(0.9)  rotate(4deg); }
     4%   { opacity:0.9; }
-    50%  { left:46%;  top:13%; transform:scale(1.05) rotate(-2deg) scaleX(-1); }
+    25%  {              transform:translate3d(76vw, -1vh, 0) scale(0.98) rotate(1deg); }
+    50%  {              transform:translate3d(46vw, -6vh, 0) scale(1.05) rotate(-2deg); }
+    75%  {              transform:translate3d(18vw, -3vh, 0) scale(1)    rotate(0deg); }
     92%  { opacity:0.9; }
-    100% { left:-8%;  top:22%; opacity:0; transform:scale(0.95) rotate(2deg) scaleX(-1); }
+    100% { opacity:0;   transform:translate3d(-10vw, -1vh, 0) scale(0.95) rotate(2deg); }
   }
 
   .hero::after{
